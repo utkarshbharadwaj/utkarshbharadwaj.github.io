@@ -1,214 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IIT Bhubaneswar Diaries: Week 1 - Utkarsh Bharadwaj</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg-page: #e9ecef; --bg-surface: #ffffff; --bg-surface-alt: #f8f9fa;
-    --text-primary: #111827; --text-secondary: #4b5563; --text-tertiary: #6b7280;
-    --accent-primary: #8b5cf6; --accent-hover: #7c3aed; --accent-light: #f3e8ff;
-    --border-color: #e5e7eb; --border-hover: #d1d5db;
-    --shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.05);
-    --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
-    --text-on-accent: #ffffff;
-    --hero-glow: linear-gradient(180deg, #fdfdff 0%, var(--bg-surface) 100%);
-    --scrollbar-thumb: #cbd5e1; --container-border: transparent;
-  }
-  [data-theme="dark"] {
-    --bg-page: #0f172a; --bg-surface: #1e293b; --bg-surface-alt: #334155;
-    --text-primary: #f8fafc; --text-secondary: #cbd5e1; --text-tertiary: #94a3b8;
-    --accent-primary: #a78bfa; --accent-hover: #c4b5fd; --accent-light: rgba(139,92,246,0.2);
-    --border-color: #334155; --border-hover: #475569;
-    --shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.5);
-    --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.4), 0 10px 10px -5px rgba(0,0,0,0.3);
-    --text-on-accent: #171233;
-    --hero-glow: linear-gradient(180deg, rgba(167,139,250,0.10) 0%, var(--bg-surface) 100%);
-    --scrollbar-thumb: #475569; --container-border: #293548;
-  }
-  body, .app-container, nav, .nav-toggle span {
-    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-  }
-  .theme-toggle {
-    background: transparent; border: none; color: var(--text-primary); cursor: pointer;
-    display: flex; align-items: center; justify-content: center; padding: 8px; border-radius: 50%; margin-left: 1rem;
-  }
-  .theme-toggle:hover { background: var(--bg-surface-alt); }
-  .nav-controls { display: flex; align-items: center; gap: 1rem; }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  ::-webkit-scrollbar { width: 8px; }
-  ::-webkit-scrollbar-track { background: var(--bg-page); }
-  ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 10px; }
-  ::-webkit-scrollbar-thumb:hover { background: var(--text-tertiary); }
-  ::selection { background: var(--accent-light); color: var(--accent-primary); }
-  body {
-    background: var(--bg-page); color: var(--text-primary);
-    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; line-height: 1.6; padding: 2rem 1rem;
-  }
-  .app-container {
-    max-width: 1280px; margin: 0 auto; background: var(--bg-surface); border-radius: 24px;
-    border: 1px solid var(--container-border); box-shadow: var(--shadow-xl); position: relative;
-  }
-  nav {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 1.5rem 4rem; background: var(--bg-surface); border-bottom: 1px solid var(--border-color);
-    border-top-left-radius: 24px; border-top-right-radius: 24px; position: sticky; top: 0; z-index: 100;
-  }
-  .nav-logo { display: flex; align-items: center; text-decoration: none; }
-  .nav-logo-icon {
-    display: flex; align-items: center; justify-content: center; width: 36px; height: 36px;
-    background: var(--accent-primary); color: var(--text-on-accent); border-radius: 50%; font-size: 1.1rem; font-weight: 800;
-  }
-  nav ul { display: flex; gap: 2rem; list-style: none; align-items: center; }
-  nav a { color: var(--text-secondary); text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: color 0.2s ease; }
-  nav a:hover, nav a.active { color: var(--text-primary); }
-  nav a.active { color: var(--accent-primary); }
-  .nav-toggle { display: none; flex-direction: column; gap: 5px; width: 30px; background: transparent; border: none; cursor: pointer; }
-  .nav-toggle span { display: block; width: 100%; height: 3px; background: var(--text-primary); border-radius: 2px; }
-  main { position: relative; z-index: 1; }
-
-  .breadcrumb { padding: 1.5rem 4rem 0; font-size: 0.9rem; font-weight: 600; color: var(--text-tertiary); }
-  .breadcrumb a { color: var(--text-tertiary); text-decoration: none; }
-  .breadcrumb a:hover { color: var(--accent-primary); }
-  .breadcrumb span.sep { margin: 0 0.5rem; opacity: 0.6; }
-  .breadcrumb span.current { color: var(--text-secondary); }
-
-  .post-hero { padding: 2.5rem 4rem 3rem; background: var(--hero-glow); }
-  .hero-tag {
-    display: inline-flex; align-items: center; gap: 10px; background: var(--accent-light);
-    border: 1px solid rgba(139,92,246,0.2); border-radius: 999px; padding: 0.5rem 1.2rem;
-    font-size: 0.85rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 1.5rem;
-  }
-  h1 {
-    font-size: clamp(2.2rem, 4.5vw, 3.2rem); font-weight: 800; line-height: 1.15;
-    color: var(--text-primary); margin-bottom: 1.25rem; letter-spacing: -0.03em; max-width: 850px;
-  }
-  .post-meta { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; font-size: 0.9rem; font-weight: 600; color: var(--text-tertiary); }
-  .post-meta .dot { opacity: 0.5; }
-
-  .post-wrap { padding: 0 4rem 5rem; }
-  .post-body {
-    max-width: 760px; margin: 0 auto; background: var(--bg-surface); border: 1px solid var(--border-color);
-    border-radius: 16px; padding: 3rem; box-shadow: var(--shadow-sm);
-  }
-  .post-body h3 {
-    font-size: 1.35rem; font-weight: 800; color: var(--text-primary); letter-spacing: -0.01em;
-    margin: 2.5rem 0 1rem; display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
-  }
-  .post-body h3:first-child { margin-top: 0; }
-  .day {
-    font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
-    background: var(--accent-light); color: var(--accent-primary); border-radius: 6px; padding: 0.25rem 0.65rem;
-  }
-  .post-body p { font-size: 1.08rem; color: var(--text-secondary); line-height: 1.85; margin-bottom: 1.4rem; }
-  .post-body .note { font-size: 0.92rem; color: var(--text-tertiary); font-style: italic; }
-  .post-body ul { margin: 0 0 1.4rem 1.25rem; }
-  .post-body li { font-size: 1.02rem; color: var(--text-secondary); line-height: 1.75; margin-bottom: 0.4rem; }
-  .post-callout ul { margin: 0 0 0 1.25rem; font-style: normal; font-weight: 500; }
-  .post-callout li { font-size: 0.98rem; color: var(--text-primary); }
-  .post-callout {
-    margin: 2.5rem 0 0.5rem; padding: 1.5rem 1.75rem; background: var(--accent-light);
-    border-left: 4px solid var(--accent-primary); border-radius: 8px;
-    font-size: 1rem; font-style: italic; color: var(--text-primary); font-weight: 600;
-  }
-  .post-callout p { font-size: 0.98rem; color: var(--text-primary); margin-bottom: 0.8rem; line-height: 1.7; }
-  .post-callout p:last-child { margin-bottom: 0; }
-  .sign-off { margin-top: 2rem; font-size: 1.08rem; font-weight: 700; color: var(--text-primary); }
-  .post-tags { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--border-color); }
-  .tag {
-    display: inline-block; background: var(--bg-surface-alt); border: 1px solid var(--border-color);
-    color: var(--text-secondary); border-radius: 6px; padding: 0.35rem 0.8rem; font-size: 0.8rem; font-weight: 600; margin: 0.3rem 0.3rem 0.3rem 0;
-  }
-  .tag.primary { background: var(--accent-light); border-color: rgba(139,92,246,0.2); color: var(--accent-primary); }
-  .post-nav { max-width: 760px; margin: 2.5rem auto 0; display: flex; justify-content: space-between; align-items: center; }
-  .back-link { display: inline-flex; align-items: center; gap: 8px; color: var(--text-primary); text-decoration: none; font-weight: 700; font-size: 0.95rem; }
-  .back-link:hover { color: var(--accent-primary); }
-  footer { text-align: center; padding: 2.5rem; color: var(--text-tertiary); font-size: 0.9rem; font-weight: 500; border-top: 1px solid var(--border-color); background: var(--bg-surface); }
-
-  @media (max-width: 900px) {
-    nav { padding: 1.5rem 2rem; }
-    nav ul {
-      display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0;
-      background: var(--bg-surface); border-bottom: 1px solid var(--border-color); padding: 1.5rem 2rem; gap: 1rem;
-    }
-    nav ul.open { display: flex; }
-    .nav-toggle { display: flex; }
-    .breadcrumb { padding: 1.5rem 1.5rem 0; }
-    .post-hero { padding: 2rem 1.5rem 2.5rem; }
-    .post-wrap { padding: 0 1.5rem 3rem; }
-    .post-body { padding: 1.75rem; }
-    h1 { font-size: 2rem; }
-  }
-</style>
+<meta name="description" content="IIT Bhubaneswar Diaries: Week 1 - Utkarsh Bharadwaj">
+<script>try{var t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+<link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
-
-<div class="app-container">
-  <nav>
-    <a href="../../index.html" class="nav-logo">
-      <div class="nav-logo-icon">U</div>
-    </a>
-    <ul id="navLinks">
-      <li><a href="../../index.html#education">Education</a></li>
-      <li><a href="../../index.html#skills">Skills</a></li>
-      <li><a href="../../index.html#projects">Projects</a></li>
-      <li><a href="../../index.html#workshops">Workshops</a></li>
-      <li><a href="../../index.html#achievements">Achievements</a></li>
-      <li><a href="../../notes.html">Study Material</a></li>
-      <li><a href="../../blog.html" class="active">Blog</a></li>
-      <li><a href="../../index.html#contact">Contact</a></li>
-    </ul>
-
-    <div class="nav-controls">
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle Dark Mode">
-        <svg id="moonIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-        <svg id="sunIcon" style="display: none;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="5"></circle>
-          <line x1="12" y1="1" x2="12" y2="3"></line>
-          <line x1="12" y1="21" x2="12" y2="23"></line>
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-          <line x1="1" y1="12" x2="3" y2="12"></line>
-          <line x1="21" y1="12" x2="23" y2="12"></line>
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-        </svg>
-      </button>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
-
-  <main>
-    <div class="breadcrumb">
-      <a href="../../index.html">Home</a><span class="sep">/</span><a href="../../blog.html">Blog</a><span class="sep">/</span><span class="current">IIT Bhubaneswar Diaries: Week 1</span>
-    </div>
-
-    <div class="post-hero">
-      <div class="hero-tag">✍️ Internship Diary</div>
-      <h1>IIT Bhubaneswar Diaries: Week 1 — Copulas, Coffee &amp; a Very Big Campus</h1>
-      <div class="post-meta">
-        <span>By Utkarsh Bharadwaj</span>
-        <span class="dot">•</span>
-        <span>December 2026</span>
-        <span class="dot">•</span>
-        <span>IIT Bhubaneswar, Odisha</span>
-        <span class="dot">•</span>
-        <span>9 min read</span>
-      </div>
-    </div>
-
-    <div class="post-wrap">
-      <article class="post-body">
-        <p>I'm writing this from IIT Bhubaneswar, where I'm doing my first research internship in the Department of Mathematics. One week in, here's how the stay, the project and the experience have gone so far, compressed from my daily diary entries. I've left most names out, but not my honest opinions.</p>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="site">
+  <a class="brand" href="../../index.html">Utkarsh Bharadwaj</a>
+  <nav aria-label="Main"><a href="../../index.html#experience">Research</a><a href="../../index.html#projects">Projects</a><a href="../../notes.html">Notes</a><a href="../../blog.html" aria-current="page">Blog</a><a href="../../index.html#contact">Contact</a><button id="theme" type="button">Dark mode</button></nav>
+</header>
+<main id="main">
+<article><h1>IIT Bhubaneswar Diaries: Week 1 — Copulas, Coffee &amp; a Very Big Campus</h1><p class="meta">December 2026, IIT Bhubaneswar, 9 minute read</p>
+<p>I'm writing this from IIT Bhubaneswar, where I'm doing my first research internship in the Department of Mathematics. One week in, here's how the stay, the project and the experience have gone so far, compressed from my daily diary entries. I've left most names out, but not my honest opinions.</p>
 
         <div class="post-callout">
           <p><strong>The week at a glance</strong></p>
@@ -272,69 +81,10 @@
         </div>
 
         <p class="sign-off">Cheers! ;)</p>
-
-        <div class="post-tags">
-          <span class="tag primary">Internship</span>
-          <span class="tag primary">IIT Bhubaneswar</span>
-          <span class="tag">Copulas</span>
-          <span class="tag">Portfolio Optimisation</span>
-          <span class="tag">Research Life</span>
-        </div>
-      </article>
-
-      <div class="post-nav">
-        <a href="../../blog.html" class="back-link">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-          Back to all posts
-        </a>
-      </div>
-    </div>
-  </main>
-
-  <footer>
-    Built with ❤️ · Utkarsh Bharadwaj © 2026 · ISI Delhi
-  </footer>
+<p><a href="../../blog.html">All posts</a></p></article>
+</main>
+<footer>© 2026 Utkarsh Bharadwaj, Indian Statistical Institute, Delhi</footer>
 </div>
-
-<script>
-  const navToggle = document.getElementById('navToggle');
-  const navLinks = document.getElementById('navLinks');
-  navToggle.addEventListener('click', () => {
-    navLinks.classList.toggle('open');
-  });
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-    });
-  });
-
-  // --- Dark Mode Logic ---
-  const themeToggle = document.getElementById('themeToggle');
-  const moonIcon = document.getElementById('moonIcon');
-  const sunIcon = document.getElementById('sunIcon');
-  const htmlElement = document.documentElement;
-
-  const currentTheme = localStorage.getItem('theme');
-  if (currentTheme === 'dark') {
-    htmlElement.setAttribute('data-theme', 'dark');
-    moonIcon.style.display = 'none';
-    sunIcon.style.display = 'block';
-  }
-
-  themeToggle.addEventListener('click', () => {
-    let theme = htmlElement.getAttribute('data-theme');
-    if (theme === 'dark') {
-      htmlElement.removeAttribute('data-theme');
-      localStorage.setItem('theme', 'light');
-      moonIcon.style.display = 'block';
-      sunIcon.style.display = 'none';
-    } else {
-      htmlElement.setAttribute('data-theme', 'dark');
-      localStorage.setItem('theme', 'dark');
-      moonIcon.style.display = 'none';
-      sunIcon.style.display = 'block';
-    }
-  });
-</script>
+<script src="../../assets/site.js"></script>
 </body>
 </html>
